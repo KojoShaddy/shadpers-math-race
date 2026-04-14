@@ -1,0 +1,94 @@
+mutation CreateDemoData @transaction @auth(level: USER, insecureReason: "This operation is for seeding data and should only be run by authenticated users with appropriate permissions.") {
+  user_insertMany(data: [
+    {
+      id: "10000000-0000-4000-8000-000000000001",
+      username: "shadpers",
+      email: "shadpers@example.com",
+      createdAt: "2024-01-01T00:00:00Z",
+      totalRacesPlayed: 10,
+      totalWins: 7
+    },
+    {
+      id: "10000000-0000-4000-8000-000000000002",
+      username: "racer_bob",
+      email: "bob@example.com",
+      createdAt: "2024-01-02T00:00:00Z",
+      totalRacesPlayed: 8,
+      totalWins: 5
+    }
+  ])
+  mathCategory_insertMany(data: [
+    {
+      id: "20000000-0000-4000-8000-000000000001",
+      name: "Addition",
+      difficultyLevel: "Easy",
+      createdAt: "2024-01-01T00:00:00Z",
+      description: "Basic addition problems."
+    },
+    {
+      id: "20000000-0000-4000-8000-000000000002",
+      name: "Multiplication",
+      difficultyLevel: "Medium",
+      createdAt: "2024-01-02T00:00:00Z",
+      description: "Standard multiplication problems."
+    }
+  ])
+  question_insertMany(data: [
+    {
+      questionText: "What is 2 + 2?",
+      correctAnswer: "4",
+      options: ["1", "2", "3", "4"],
+      createdAt: "2024-01-01T00:00:00Z",
+      mathCategory: {id: "20000000-0000-4000-8000-000000000001"}
+    },
+    {
+      questionText: "What is 3 * 4?",
+      correctAnswer: "12",
+      options: ["7", "10", "12", "15"],
+      createdAt: "2024-01-02T00:00:00Z",
+      mathCategory: {id: "20000000-0000-4000-8000-000000000002"}
+    }
+  ])
+  race_insertMany(data: [
+    {
+      raceDate: "2024-01-10",
+      durationSeconds: 60,
+      totalQuestions: 10,
+      correctAnswers: 8,
+      createdAt: "2024-01-10T10:00:00Z",
+      winner: {id: "10000000-0000-4000-8000-000000000001"},
+      mathCategory: {id: "20000000-0000-4000-8000-000000000001"},
+      opponentUsername: "racer_bob",
+      opponentScore: 7
+    },
+    {
+      raceDate: "2024-01-11",
+      durationSeconds: 90,
+      totalQuestions: 15,
+      correctAnswers: 12,
+      createdAt: "2024-01-11T11:00:00Z",
+      winner: {id: "10000000-0000-4000-8000-000000000002"},
+      mathCategory: {id: "20000000-0000-4000-8000-000000000002"},
+      opponentUsername: "shadpers",
+      opponentScore: 10
+    }
+  ])
+  carCustomization_insertMany(data: [
+    {
+      id: "30000000-0000-4000-8000-000000000001",
+      name: "Blue Sports Car",
+      imageUrl: "https://example.com/blue_car.png",
+      price: 5000,
+      createdAt: "2024-01-05T00:00:00Z",
+      description: "A sleek blue sports car customization."
+    },
+    {
+      id: "30000000-0000-4000-8000-000000000002",
+      name: "Red Off-Road Truck",
+      imageUrl: "https://example.com/red_truck.png",
+      price: 7500,
+      createdAt: "2024-01-06T00:00:00Z",
+      description: "A robust red off-road truck customization."
+    }
+  ])
+}

@@ -1,0 +1,46 @@
+type User @table {
+  username: String!
+  email: String!
+  createdAt: Timestamp!
+  avatarUrl: String
+  totalRacesPlayed: Int
+  totalWins: Int
+  preferredMathCategory: MathCategory
+  carCustomization: CarCustomization
+}
+
+type MathCategory @table {
+  name: String!
+  difficultyLevel: String!
+  createdAt: Timestamp!
+  description: String
+}
+
+type Race @table {
+  raceDate: Date!
+  durationSeconds: Int!
+  totalQuestions: Int!
+  correctAnswers: Int!
+  createdAt: Timestamp!
+  winner: User
+  mathCategory: MathCategory
+  opponentUsername: String
+  opponentScore: Int
+}
+
+type Question @table {
+  questionText: String!
+  correctAnswer: String!
+  createdAt: Timestamp!
+  mathCategory: MathCategory
+  options: [String]
+  hint: String
+}
+
+type CarCustomization @table {
+  name: String!
+  imageUrl: String!
+  price: Int!
+  createdAt: Timestamp!
+  description: String
+}

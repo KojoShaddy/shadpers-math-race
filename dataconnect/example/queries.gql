@@ -1,0 +1,46 @@
+query AllMathCategories @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  mathCategories {
+    id
+    name
+    difficultyLevel
+    description
+  }
+}
+
+query MyRaces @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  races(where: {winner: {id_expr: "auth.uid"}}, orderBy: [{createdAt: DESC}]) {
+    id
+    raceDate
+    durationSeconds
+    correctAnswers
+    totalQuestions
+    mathCategory {
+      name
+      difficultyLevel
+    }
+  }
+}
+
+mutation RecordRaceResult($raceDate: Date!, $durationSeconds: Int!, $totalQuestions: Int!, $correctAnswers: Int!, $mathCategoryId: UUID!) @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  race_insert(data: {
+    raceDate: $raceDate,
+    durationSeconds: $durationSeconds,
+    totalQuestions: $totalQuestions,
+    correctAnswers: $correctAnswers,
+    mathCategoryId: $mathCategoryId,
+    winnerId_expr: "auth.uid"
+    createdAt_expr: "request.time"
+  }) {
+    id
+  }
+}
+
+mutation UpdateUserProfile($username: String, $avatarUrl: String, $preferredMathCategoryId: UUID) @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  user_update(key: {id_expr: "auth.uid"}, data: {
+    username: $username,
+    avatarUrl: $avatarUrl,
+    preferredMathCategoryId: $preferredMathCategoryId
+  }) {
+    id
+  }
+}
